@@ -15,7 +15,7 @@
   .screen-inner{max-width:1180px;margin:0 auto;padding:36px 44px 52px}
   .screen .title{font-size:32px}
   .home-h2{font-size:27px}
-  .home-top{border-radius:26px;padding:54px 58px;min-height:460px;display:flex;flex-direction:column;justify-content:center}
+  .home-top{border-radius:26px;padding:54px 58px;min-height:684px;display:flex;flex-direction:column;justify-content:center}
   .home-logo{max-width:330px}
   .home-copy{max-width:600px}
   .home-copy h1{font-size:64px}
@@ -23,7 +23,7 @@
   /* Tarjeta del edificio en el hero (foto vertical, solo escritorio) */
   .home-top{position:relative}
   #home .home-copy{max-width:540px}
-  .hero-side{display:block;position:absolute;right:58px;top:54px;bottom:54px;width:400px}
+  .hero-side{display:block;position:absolute;right:58px;top:54px;height:576px;width:400px}
   .hero-side img{width:100%;height:100%;object-fit:cover;border-radius:24px;box-shadow:0 10px 26px rgba(11,61,145,.18);display:block}
   .home-actions{max-width:520px}
   /* G2 — galería en mosaico: las cinco fotos a la vez, en su formato */
