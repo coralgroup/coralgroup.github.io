@@ -8,7 +8,7 @@
   const DICT = window.GRC_ES || {}, PH = window.GRC_ES_PH || {};
   const $ = id => document.getElementById(id);
   let lang = 'en';
-  try { lang = localStorage.getItem('grc-lang') || ((navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en'); } catch (e) {}
+  try { lang = localStorage.getItem('grc-lang') || 'en'; } catch (e) {}
   if (lang !== 'es') lang = 'en';
   window.GRC_LANG = () => lang;
   window.GRC_T = s => (lang === 'es' && DICT[s]) ? DICT[s] : s;
