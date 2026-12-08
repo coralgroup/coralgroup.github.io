@@ -17,7 +17,6 @@
   document.querySelectorAll('option').forEach(o => { if (!o.hasAttribute('value')) o.setAttribute('value', o.textContent.replace(/\s+/g, ' ').trim()); });
 
   const TITLE_EN = document.title, TITLE_ES = 'Global Reach Health Clinic · Experiencia móvil';
-  const LEGAL_NOTE = 'Versión en español con fines informativos. En caso de discrepancia, prevalece la versión en inglés.';
   let applying = false;
   const norm = s => s.replace(/\s+/g, ' ').trim();
 
@@ -31,6 +30,8 @@
     if (lang !== 'es' || applying) return;
     applying = true;
     eachTextNode(node => {
+      // Legal & privacy: siempre en inglés (pie legal y documentos)
+      if (node.parentElement && node.parentElement.closest('.legal-foot, #legalDoc')) return;
       const raw = node.nodeValue, key = norm(raw);
       if (!key) return;
       if (node.__o === undefined) node.__o = raw;
@@ -46,13 +47,7 @@
       const tr = PH[e.dataset.oph];
       if (tr && e.placeholder !== tr) e.placeholder = tr;
     });
-    const lb = $('legalDocBody');
-    if (lb && lb.children.length && !lb.querySelector('.i18n-note')) {
-      const p = document.createElement('p');
-      p.className = 'i18n-note';
-      p.innerHTML = '<em>' + LEGAL_NOTE + '</em>';
-      lb.prepend(p);
-    }
+    document.querySelectorAll('.i18n-note').forEach(x => x.remove());
     applying = false;
   }
   function restore() {
