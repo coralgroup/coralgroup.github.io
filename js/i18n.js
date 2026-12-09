@@ -66,16 +66,18 @@
     document.documentElement.lang = lang === 'es' ? 'es' : 'en';
     document.title = lang === 'es' ? TITLE_ES : TITLE_EN;
   }
+  function relayout() { if (window.GRC_RELAYOUT) window.GRC_RELAYOUT.forEach(f => { try { f(); } catch (e) {} }); }
   function setLang(next) {
     if (next === lang) return;
     lang = next === 'es' ? 'es' : 'en';
     try { localStorage.setItem('grc-lang', lang); } catch (e) {}
     if (lang === 'es') apply(); else restore();
+    relayout();
     paintToggle();
   }
   document.querySelectorAll('.lang-toggle button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
   new MutationObserver(() => { if (!applying && lang === 'es') apply(); })
     .observe(document.body, { childList: true, subtree: true, characterData: true });
   paintToggle();
-  if (lang === 'es') apply();
+  if (lang === 'es') { apply(); relayout(); }
 })();
